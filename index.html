@@ -2,72 +2,79 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>VoyAgent · Personal AI Travel Companion</title>
-  <meta name="description" content="VoyAgent - Intelligent multi-day travel planner with tool-calling AI agent, weather-adaptive itineraries and dynamic replanning for Malaysia. FIT3161 FYP PCS-19.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D97706'/%3E%3Cstop offset='100%25' stop-color='%230369A1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-size='34' font-weight='800'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="VoyAgent - Intelligent multi-day travel planner with tool-calling AI agent, weather-adaptive itineraries and dynamic replanning for Malaysia.">
 
-  <!-- Google Fonts: Outfit (Brand & Headings), Plus Jakarta Sans (UI Body), JetBrains Mono (Tool Calls & Data) -->
+  <!-- Google Fonts: Outfit (Brand & Headings), DM Sans (UI Body), JetBrains Mono (Tool Calls & Data) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Leaflet.js for Interactive Mapping -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- Modular CSS Design System -->
-  <link rel="stylesheet" href="css/tokens.css?v=1.1">
-  <link rel="stylesheet" href="css/layout.css?v=1.1">
-  <link rel="stylesheet" href="css/chat.css?v=1.1">
-  <link rel="stylesheet" href="css/itinerary.css?v=1.1">
-  <link rel="stylesheet" href="css/workspace.css?v=1.1">
-  <link rel="stylesheet" href="css/reviews.css?v=1.1">
+  <link rel="stylesheet" href="css/tokens.css?v=2.5">
+  <link rel="stylesheet" href="css/layout.css?v=2.5">
+  <link rel="stylesheet" href="css/chat.css?v=2.5">
+  <link rel="stylesheet" href="css/itinerary.css?v=2.5">
+  <link rel="stylesheet" href="css/workspace.css?v=2.5">
+  <link rel="stylesheet" href="css/reviews.css?v=2.5">
 </head>
 <body>
+  <a href="#main-itinerary-workspace" class="skip-link">Skip to itinerary</a>
 
   <div class="app-layout">
     <!-- Top Global App Header -->
     <header class="app-header">
       <div class="header-left">
-        <button class="btn-icon" id="btn-toggle-sidebar" title="Toggle Sidebar" aria-label="Toggle Navigation Sidebar">
+        <button type="button" class="btn-icon" id="btn-toggle-sidebar" title="Toggle Sidebar" aria-label="Toggle Navigation Sidebar" aria-expanded="true" aria-controls="sidebar-panel">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
 
-        <a href="#" class="brand-badge" onclick="event.preventDefault(); voyAgentApp.startNewTrip();">
+        <a href="#" class="brand-badge" onclick="event.preventDefault(); voyAgentApp.handleBrandClick();">
           <div class="brand-icon">V</div>
           <div class="brand-title">
             <span>VoyAgent</span>
             <span class="brand-tag">AI Companion</span>
           </div>
         </a>
+        <span class="mobile-trip-pill" id="mobile-trip-pill">KL · 3D</span>
       </div>
 
       <div class="header-center">
         <div class="trip-title-chip">
           <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-          <span id="header-trip-title">Kuala Lumpur Cultural Tapestry & Modern Skyline</span>
+          <span id="header-trip-title">Kuala Lumpur · 3 Days</span>
         </div>
 
-        <div class="agent-live-pulse" title="VoyAgent AI Travel Companion Online">
+        <div class="agent-live-pulse" id="agent-status-badge" title="VoyAgent AI Travel Companion Status">
           <span class="pulse-dot"></span>
-          <span>VoyAgent Online · Itinerary Ready</span>
+          <span id="agent-status-text">Itinerary Ready</span>
         </div>
       </div>
 
       <div class="header-right">
-        <button class="btn-pill" id="btn-theme-toggle" title="Toggle Dark/Light Mode">
+        <button class="btn-icon" id="btn-help-app" type="button" title="Quick Guide & Keyboard Shortcuts (?)" aria-label="Open Quick Guide and Keyboard Shortcuts">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+
+        <button class="btn-pill" id="btn-theme-toggle" type="button" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
           <span id="theme-icon" style="display: inline-flex; align-items: center;">
             <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line></svg>
           </span>
-          <span style="font-size: 0.78rem;">Theme</span>
+          <span id="theme-label" style="font-size: 0.8rem;">Light</span>
         </button>
 
-        <button class="btn-pill" id="btn-export-trip" title="Export Itinerary as Markdown">
+        <button class="btn-pill" id="btn-export-trip" type="button" title="Export Itinerary as Markdown">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span>Export</span>
         </button>
 
-        <button class="btn-icon" id="btn-toggle-workspace" title="Toggle Map & Workspace Panel" aria-label="Toggle Workspace Panel">
+        <button class="btn-icon" id="btn-toggle-workspace" type="button" title="Toggle Map & Workspace Panel" aria-label="Toggle Workspace Panel" aria-expanded="true" aria-controls="workspace-panel">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line></svg>
         </button>
       </div>
@@ -79,9 +86,12 @@
       <!-- 1. Left Sidebar Panel -->
       <aside class="sidebar-panel" id="sidebar-panel">
         <div class="sidebar-header">
-          <button class="btn-new-trip" id="btn-new-trip">
+          <button type="button" class="btn-new-trip" id="btn-new-trip">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             <span>Plan New Trip</span>
+          </button>
+          <button class="btn-icon btn-close-drawer" id="btn-close-sidebar" type="button" aria-label="Close Navigation Sidebar" title="Close sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
@@ -91,35 +101,35 @@
             <div class="sidebar-section-title">
               <span>Traveler Persona</span>
             </div>
-            <div class="persona-grid">
-              <div class="persona-chip active" data-persona="Solo Backpacker">
-                <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
+            <div class="persona-grid" role="group" aria-label="Traveler persona preference">
+              <button type="button" class="persona-chip active" data-persona="Solo / Couple" aria-pressed="true">
+                <span class="persona-chip-title">
                   <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                   Solo / Couple
                 </span>
-                <span style="font-size: 0.68rem; opacity: 0.8;">Cultural & Flexible</span>
-              </div>
-              <div class="persona-chip" data-persona="Foodie Explorer">
-                <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                <span class="persona-chip-sub">Culture &amp; Pace</span>
+              </button>
+              <button type="button" class="persona-chip" data-persona="Foodie Focus" aria-pressed="false">
+                <span class="persona-chip-title">
                   <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"></path></svg>
-                  Foodie Focus
+                  Foodie
                 </span>
-                <span style="font-size: 0.68rem; opacity: 0.8;">Local Dining Focus</span>
-              </div>
-              <div class="persona-chip" data-persona="Family Leisure">
-                <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                <span class="persona-chip-sub">Local Dining</span>
+              </button>
+              <button type="button" class="persona-chip" data-persona="Family Leisure" aria-pressed="false">
+                <span class="persona-chip-title">
                   <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                  Family Leisure
+                  Family
                 </span>
-                <span style="font-size: 0.68rem; opacity: 0.8;">Low Pace & Comfort</span>
-              </div>
-              <div class="persona-chip" data-persona="Fast-Paced Business">
-                <span style="font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                <span class="persona-chip-sub">Relaxed & Comfy</span>
+              </button>
+              <button type="button" class="persona-chip" data-persona="Business Travel" aria-pressed="false">
+                <span class="persona-chip-title">
                   <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                  Business Travel
+                  Business
                 </span>
-                <span style="font-size: 0.68rem; opacity: 0.8;">Time-Sensitive</span>
-              </div>
+                <span class="persona-chip-sub">Time-Efficient</span>
+              </button>
             </div>
           </div>
 
@@ -127,128 +137,134 @@
           <div>
             <div class="sidebar-section-title">
               <span>Saved Journeys</span>
-              <span style="font-size: 0.65rem;">4 Sessions</span>
+              <span id="sidebar-trips-count" style="font-size: 0.75rem;">4 Trips</span>
             </div>
-            <div class="trip-history-list">
-              <div class="trip-item active" data-trip="kl" onclick="voyAgentApp.loadTrip('kl')">
-                <div class="trip-item-title"><span class="country-badge">MYS</span> Kuala Lumpur & Skyline</div>
+            <div class="trip-history-list" role="navigation" aria-label="Saved Malaysia itineraries">
+              <button type="button" class="trip-item active" data-trip="kl" aria-current="true" onclick="voyAgentApp.loadTrip('kl')">
+                <div class="trip-item-title"><span class="country-badge">KUL</span> Kuala Lumpur & Skyline</div>
                 <div class="trip-item-meta">
                   <span>3 Days</span>
                   <span>·</span>
-                  <span>RM 2,500</span>
+                  <span class="trip-cap-meta">RM 2,500</span>
                   <span>·</span>
                   <span>Modern Skyline</span>
                 </div>
-              </div>
+              </button>
 
-              <div class="trip-item" data-trip="penang" onclick="voyAgentApp.loadTrip('penang')">
-                <div class="trip-item-title"><span class="country-badge">MYS</span> Penang UNESCO Heritage</div>
+              <button type="button" class="trip-item" data-trip="penang" aria-current="false" onclick="voyAgentApp.loadTrip('penang')">
+                <div class="trip-item-title"><span class="country-badge">PNG</span> Penang UNESCO Heritage</div>
                 <div class="trip-item-meta">
                   <span>4 Days</span>
                   <span>·</span>
-                  <span>RM 2,200</span>
+                  <span class="trip-cap-meta">RM 2,200</span>
                   <span>·</span>
                   <span>Foodie & Culture</span>
                 </div>
-              </div>
+              </button>
 
-              <div class="trip-item" data-trip="melaka" onclick="voyAgentApp.loadTrip('melaka')">
-                <div class="trip-item-title"><span class="country-badge">MYS</span> Melaka Historic Port</div>
+              <button type="button" class="trip-item" data-trip="melaka" aria-current="false" onclick="voyAgentApp.loadTrip('melaka')">
+                <div class="trip-item-title"><span class="country-badge">MLK</span> Melaka Historic Port</div>
                 <div class="trip-item-meta">
                   <span>3 Days</span>
                   <span>·</span>
-                  <span>RM 1,200</span>
+                  <span class="trip-cap-meta">RM 1,200</span>
                   <span>·</span>
                   <span>Straits Riverwalk</span>
                 </div>
-              </div>
+              </button>
 
-              <div class="trip-item" data-trip="kotakinabalu" onclick="voyAgentApp.loadTrip('kotakinabalu')">
-                <div class="trip-item-title"><span class="country-badge">MYS</span> Kota Kinabalu Borneo</div>
+              <button type="button" class="trip-item" data-trip="kotakinabalu" aria-current="false" onclick="voyAgentApp.loadTrip('kotakinabalu')">
+                <div class="trip-item-title"><span class="country-badge">BKI</span> Kota Kinabalu Borneo</div>
                 <div class="trip-item-meta">
                   <span>3 Days</span>
                   <span>·</span>
-                  <span>RM 2,200</span>
+                  <span class="trip-cap-meta">RM 2,200</span>
                   <span>·</span>
                   <span>Nature & Islands</span>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="sidebar-footer">
-          <div>
-            <strong>Monash FIT3161</strong> · PCS-19
+          <div class="mobile-sidebar-actions">
+            <button type="button" class="btn-sidebar-about" id="btn-sidebar-help">Quick Guide</button>
+            <button type="button" class="btn-sidebar-about" id="btn-sidebar-export">Export .md</button>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.7rem;">v0.9-alpha</span>
+          <span class="sidebar-footer-brand">Malaysia Travel Workspace</span>
+          <button type="button" class="btn-sidebar-about" id="btn-about-app" title="About VoyAgent">About</button>
         </div>
       </aside>
 
       <!-- 2. Center Chat & Itinerary Stream -->
-      <main class="chat-workspace">
+      <main class="chat-workspace" id="main-itinerary-workspace" tabindex="-1">
         <div class="chat-container">
           <div class="messages-feed" id="messages-feed">
             
             <!-- Welcome Hero (Shown on blank or new trip) -->
             <div class="welcome-hero" id="welcome-hero-state" style="display: none;">
-              <div class="hero-badge-pill">
-                <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"></path></svg>
-                <span>Group PCS-19</span>
-                <span>·</span>
-                <span>Personal AI Travel Companion</span>
-              </div>
               <h1 class="hero-title">
-                Where should your next<br><span>adventure begin?</span>
+                Where should your next<br><span>Malaysia journey begin?</span>
               </h1>
               <p class="hero-subtitle">
-                VoyAgent coordinates fragmented travel tools into one intelligent flow: multi-day itinerary generation, live weather adaptation, and instant dynamic replanning.
+                VoyAgent combines day-by-day itineraries, road-snapped routes, budget tracking, and weather-adaptive replanning in one workspace.
+              </p>
+              <p class="hero-hubs-note">
+                4 Malaysia hubs ready with road-snapped routes: <strong>Kuala Lumpur</strong>, <strong>Penang</strong>, <strong>Melaka</strong> &amp; <strong>Kota Kinabalu</strong>.
               </p>
 
               <!-- Prompt suggestion cards -->
               <div class="suggested-prompts-grid">
-                <div class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 3-day Kuala Lumpur cultural and foodie journey under RM 2,500, exploring Batu Caves, Petronas Twin Towers, and Jalan Alor street dining.')">
+                <button type="button" class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 3-day Kuala Lumpur cultural and foodie journey under RM 2,500, exploring Batu Caves, Petronas Twin Towers, and Jalan Alor street dining.')">
                   <div class="prompt-icon">
                     <svg class="svg-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><line x1="9" y1="9" x2="9" y2="9.01"></line><line x1="9" y1="13" x2="9" y2="13.01"></line><line x1="9" y1="17" x2="9" y2="17.01"></line></svg>
                   </div>
                   <div class="prompt-headline">3-Day Kuala Lumpur Culture & Skyline</div>
                   <div class="prompt-desc">Petronas Twin Towers, Batu Caves rainbow stairs, and Jalan Alor night street food.</div>
-                </div>
+                </button>
 
-                <div class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 4-day Penang foodie and heritage journey under RM 2,200, exploring George Town street art, Pinang Peranakan Mansion, and Penang Hill.')">
+                <button type="button" class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 4-day Penang foodie and heritage journey under RM 2,200, exploring George Town street art, Pinang Peranakan Mansion, and Penang Hill.')">
                   <div class="prompt-icon">
                     <svg class="svg-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
                   </div>
                   <div class="prompt-headline">4-Day Penang Heritage & Street Food</div>
-                  <div class="prompt-desc">George Town UNESCO murals, Kek Lok Si hilltop pagoda, and world-class hawker trails.</div>
-                </div>
+                  <div class="prompt-desc">George Town UNESCO murals, Kek Lok Si hilltop pagoda, and iconic Penang hawker trails.</div>
+                </button>
 
-                <div class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 3-day Kota Kinabalu nature and island journey under RM 2,200, exploring Mount Kinabalu trails, Manukan Island, and Tanjung Aru sunset.')">
+                <button type="button" class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Plan a 3-day Kota Kinabalu nature and island journey under RM 2,200, exploring Mount Kinabalu trails, Manukan Island, and Tanjung Aru sunset.')">
                   <div class="prompt-icon">
                     <svg class="svg-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                   </div>
                   <div class="prompt-headline">3-Day Kota Kinabalu Nature & Coast</div>
                   <div class="prompt-desc">Tanjung Aru sunset, Manukan Island marine reserve, and Mount Kinabalu highland canopy.</div>
-                </div>
+                </button>
 
-                <div class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Show me how VoyAgent adapts when sudden afternoon monsoon rain hits an outdoor itinerary in Kuala Lumpur.')">
+                <button type="button" class="prompt-card" onclick="voyAgentApp.chat.sendPresetPrompt('Adapt my afternoon itinerary in Melaka for coastal monsoon rain with sheltered indoor backups.')">
                   <div class="prompt-icon">
                     <svg class="svg-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
                   </div>
-                  <div class="prompt-headline">Dynamic Monsoon Replanning Demo</div>
-                  <div class="prompt-desc">Simulate heavy tropical downpour and observe how AI swaps outdoor parks with sheltered oceanarium tunnels.</div>
-                </div>
+                  <div class="prompt-headline">Rain-Ready Melaka Riverwalk</div>
+                  <div class="prompt-desc">Swap exposed Melaka riverfronts for sheltered Stadthuys galleries and Nancy's Kitchen dining.</div>
+                </button>
               </div>
             </div>
 
-            <!-- Agent Initial Welcome Message -->
-            <div class="message-row agent">
-              <div class="message-avatar agent-avatar">V</div>
-              <div class="message-content">
-                <div class="message-bubble">
-                  Hello! I'm <strong>VoyAgent</strong>, your personal AI travel companion for Malaysia. I've curated a thoughtful <strong>3-Day Kuala Lumpur Cultural Tapestry & Modern Skyline</strong> journey below, complete with live road-snapped route mapping and budget breakdown.<br><br>
-                  <span style="color: var(--primary-600); font-weight: 700;">Tip:</span> <em>Try clicking <strong>"Simulate Afternoon Tropical Shower (15:30)"</strong> on Day 2 to see how I automatically adjust open outdoor activities (KLCC Park) to sheltered indoor alternatives (Aquaria KLCC)!</em>
-                </div>
+            <!-- Compact Companion Tip Banner (Keeps Day 1 Itinerary Above the Fold) -->
+            <div class="companion-tip-banner" id="initial-companion-banner">
+              <div class="companion-tip-left">
+                <span class="companion-tip-icon" aria-hidden="true">
+                  <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
+                </span>
+                <span class="companion-tip-text">
+                  <strong>Day 2 Rain Backup Ready (15:30):</strong> Afternoon shower forecast near KLCC — indoor alternatives are ready.
+                </span>
+              </div>
+              <div class="companion-tip-actions">
+                <button type="button" class="btn-tip-jump" id="btn-tip-jump-day2">View Day 2</button>
+                <button type="button" class="btn-tip-dismiss" id="btn-dismiss-tip" aria-label="Dismiss weather notice" title="Dismiss">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
               </div>
             </div>
 
@@ -257,41 +273,60 @@
 
           </div>
 
-          <!-- Floating Chat Input Bar -->
+          <!-- Grounded Copilot Input Bar (Flex Footer - Zero Content Occlusion) -->
           <div class="chat-input-bar-container">
             <div class="input-wrapper">
               <div class="input-field-row">
                 <textarea 
                   class="chat-textarea" 
-                  id="chat-prompt-input" 
-                  placeholder="Ask VoyAgent anything (e.g. 'Plan 3 days in Kuala Lumpur')..." 
+                  id="chat-prompt-input"
+                  aria-label="Ask VoyAgent to plan a city, adjust pace, or handle rain"
+                  placeholder="Ask VoyAgent to plan a city, adjust pace, or handle rain..." 
                   rows="1"></textarea>
-                <button class="btn-send-message" id="btn-send" title="Send message" aria-label="Send message">
+                <button class="btn-send-message" id="btn-send" type="button" title="Send message" aria-label="Send message">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                 </button>
               </div>
 
               <div class="input-actions-row">
-                <div class="tool-toggles">
-                  <span class="tool-chip-toggle active" title="Automatically track weather disruptions">
-                    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
-                    Weather Guard
-                  </span>
-                  <span class="tool-chip-toggle active" title="Calculate transit times & routes">
-                    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a4.5 4.5 0 0 0 0-9H6"></path><path d="M18 10V5a2 2 0 0 0-2-2H9"></path><circle cx="6" cy="5" r="3"></circle></svg>
-                    Live Routing
-                  </span>
-                  <span class="tool-chip-toggle active" title="Keep spending within budget limits">
-                    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="16" cy="15" r="1.5"></circle></svg>
-                    Budget Engine
-                  </span>
-                  <span class="tool-chip-toggle active" title="Instant adjustment to in-trip changes">
-                    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                    Dynamic Replanning
-                  </span>
+                <div class="tools-popover-anchor">
+                  <button type="button" class="btn-tools-trigger" id="btn-tools-popover" aria-expanded="false" aria-controls="tools-popover-panel">
+                    <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Agent Tools (<span id="active-tools-count">4</span>/4)</span>
+                  </button>
+                  <div class="tools-popover-panel" id="tools-popover-panel" aria-hidden="true">
+                    <button type="button" class="tool-chip-toggle active" data-tool="weather" data-label="Weather Guard" aria-pressed="true">
+                      <span class="tool-chip-head">
+                        <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
+                        <span class="tool-chip-name">Weather Guard</span>
+                      </span>
+                      <span class="tool-chip-desc">Tracks rain alerts & radar triggers</span>
+                    </button>
+                    <button type="button" class="tool-chip-toggle active" data-tool="routing" data-label="Live Routing" aria-pressed="true">
+                      <span class="tool-chip-head">
+                        <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a4.5 4.5 0 0 0 0-9H6"></path><path d="M18 10V5a2 2 0 0 0-2-2H9"></path><circle cx="6" cy="5" r="3"></circle></svg>
+                        <span class="tool-chip-name">Live Routing</span>
+                      </span>
+                      <span class="tool-chip-desc">Road-snapped rail, walk & Grab legs</span>
+                    </button>
+                    <button type="button" class="tool-chip-toggle active" data-tool="budget" data-label="Budget Engine" aria-pressed="true">
+                      <span class="tool-chip-head">
+                        <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="16" cy="15" r="1.5"></circle></svg>
+                        <span class="tool-chip-name">Budget Engine</span>
+                      </span>
+                      <span class="tool-chip-desc">Live MYR cap & category checks</span>
+                    </button>
+                    <button type="button" class="tool-chip-toggle active" data-tool="replanning" data-label="Dynamic Replanning" aria-pressed="true">
+                      <span class="tool-chip-head">
+                        <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        <span class="tool-chip-name">Dynamic Replanning</span>
+                      </span>
+                      <span class="tool-chip-desc">Swaps outdoor stops during showers</span>
+                    </button>
+                  </div>
                 </div>
-                <div style="font-size: 0.72rem; color: var(--text-muted);">
-                  Press <kbd style="background: var(--bg-surface-alt); padding: 1px 4px; border-radius: 4px; border: 1px solid var(--border-subtle);">Enter ↵</kbd> to ask
+                <div class="composer-hint">
+                  Press <kbd>Enter ↵</kbd> to ask
                 </div>
               </div>
             </div>
@@ -302,67 +337,118 @@
       <!-- 3. Right Workspace Panel (Map, Budget Guard, Weather Radar) -->
       <aside class="workspace-panel" id="workspace-panel">
         <div class="workspace-header">
-          <div class="workspace-nav-tabs">
-            <button class="tab-btn active" data-tab="map">
+          <div class="workspace-nav-tabs" role="tablist" aria-label="Workspace panels">
+            <span class="workspace-tab-indicator" id="workspace-tab-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="map-view-container" class="tab-btn active" data-tab="map" title="Route Map (Alt+M)">
               <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
               <span>Route Map</span>
             </button>
-            <button class="tab-btn" data-tab="budget">
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="budget-view-container" class="tab-btn" data-tab="budget" title="Budget Guard (Alt+B)">
               <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="16" cy="15" r="1.5"></circle></svg>
               <span>Budget Guard</span>
             </button>
-            <button class="tab-btn" data-tab="weather">
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="weather-view-container" class="tab-btn" data-tab="weather" title="Weather Radar (Alt+W)">
               <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
               <span>Weather Radar</span>
             </button>
           </div>
+          <button class="btn-icon btn-close-drawer" id="btn-close-workspace" type="button" aria-label="Close Workspace Panel" title="Close workspace">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
 
         <div class="workspace-body">
           <!-- Tab 1: Interactive Map -->
-          <div class="workspace-view active" id="map-view-container">
+          <div class="workspace-view active" id="map-view-container" role="tabpanel" aria-label="Route Map" aria-hidden="false">
             <div id="leaflet-map"></div>
             <div class="map-floating-overlay" id="map-floating-overlay">
               <div class="map-nav-status-badge">
-                <span class="nav-pulse-dot"></span>
+                <span class="nav-pulse-dot" aria-hidden="true"></span>
                 <span id="map-nav-title">Road-Snapped Navigation</span>
               </div>
               <div class="map-route-summary-pill" id="map-route-summary">
                 <span id="map-route-stats">Synchronizing route...</span>
               </div>
             </div>
+            <!-- Paused Live Routing Notice -->
+            <div class="panel-paused-banner map-paused-overlay" id="map-routing-paused-banner" role="status" hidden>
+              <span>Live Routing paused · Route lines & leg updates muted</span>
+              <button type="button" class="btn-panel-resume" onclick="voyAgentApp.resumeAgentTool('routing')">Resume</button>
+            </div>
+            <!-- Collapsible Map Legend (Grouped into Stops & Routes) -->
+            <div class="map-legend-anchor">
+              <div class="map-legend-popover" id="map-legend-popover" aria-hidden="true">
+                <div class="legend-group-label">Stops</div>
+                <div class="legend-item"><span class="legend-swatch" style="background: #047857;"></span><span>S · Start of day</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background: #0369A1;"></span><span>2, 3 · Scheduled stop</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background: #C2410C;"></span><span>E · Final stop</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background: #B45309;"></span><span>Amber · Indoor backup</span></div>
+                <div class="legend-divider"></div>
+                <div class="legend-group-label">Routes</div>
+                <div class="legend-item"><span class="legend-line walk"></span><span>Dashed · Walking / Tunnel</span></div>
+                <div class="legend-item"><span class="legend-line transit"></span><span>Green · Rail / Transit</span></div>
+                <div class="legend-item"><span class="legend-line drive"></span><span>Blue · Grab / Driving</span></div>
+                <div class="legend-item"><span class="legend-line boat"></span><span>Teal · Boat / Island Ferry</span></div>
+              </div>
+              <button type="button" class="btn-map-legend" id="btn-map-legend" aria-expanded="false" aria-controls="map-legend-popover">
+                <svg class="svg-icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>Legend</span>
+              </button>
+            </div>
             <!-- Bottom Legs Preview Bar -->
             <div class="map-bottom-legs-bar" id="map-bottom-legs-bar"></div>
           </div>
 
           <!-- Tab 2: Budget Guard -->
-          <div class="workspace-view" id="budget-view-container">
+          <div class="workspace-view" id="budget-view-container" role="tabpanel" aria-label="Budget Guard" aria-hidden="true">
             <div id="budget-panel-root"></div>
           </div>
 
           <!-- Tab 3: Weather Radar -->
-          <div class="workspace-view" id="weather-view-container">
+          <div class="workspace-view" id="weather-view-container" role="tabpanel" aria-label="Weather Radar" aria-hidden="true">
             <div id="weather-panel-root"></div>
           </div>
         </div>
       </aside>
 
+      <!-- Responsive Drawer Backdrop Scrim -->
+      <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
     </div>
+
+    <!-- Mobile Bottom View Switcher (<= 768px) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Workspace views">
+      <button class="mobile-nav-btn active" type="button" data-mobile-view="plan" aria-current="page">
+        <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Plan</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-view="map" aria-current="false">
+        <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        <span>Map</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-view="budget" aria-current="false">
+        <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="16" cy="15" r="1.5"></circle></svg>
+        <span>Budget</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-mobile-view="weather" aria-current="false">
+        <svg class="svg-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
+        <span>Weather</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Review & Rating Modal Container -->
   <div id="review-modal-root"></div>
 
   <!-- Toast Notification Container -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container" id="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
 
   <!-- Application Logic Scripts -->
-  <script src="js/icons.js?v=1.1"></script>
-  <script src="js/mock-data.js?v=1.1"></script>
-  <script src="js/routes-data.js?v=1.1"></script>
-  <script src="js/map.js?v=1.2"></script>
-  <script src="js/itinerary.js?v=1.1"></script>
-  <script src="js/chat.js?v=1.1"></script>
-  <script src="js/app.js?v=1.1"></script>
+  <script src="js/icons.js?v=2.5"></script>
+  <script src="js/mock-data.js?v=2.5"></script>
+  <script src="js/routes-data.js?v=2.5"></script>
+  <script src="js/map.js?v=2.5"></script>
+  <script src="js/itinerary.js?v=2.5"></script>
+  <script src="js/chat.js?v=2.5"></script>
+  <script src="js/app.js?v=2.5"></script>
 </body>
 </html>
