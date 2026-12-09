@@ -60,13 +60,11 @@
   const endDateInput =
     document.getElementById("end-date");
 
-
   // Get today's local date
   const now = new Date();
 
   const today =
     `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
 
   // Maximum trip date = 5 years from today
   const maxDate = new Date();
@@ -75,14 +73,12 @@
   const maximumDate =
     `${maxDate.getFullYear()}-${String(maxDate.getMonth() + 1).padStart(2, "0")}-${String(maxDate.getDate()).padStart(2, "0")}`;
 
-
   // Apply date limits
   startDateInput.min = today;
   startDateInput.max = maximumDate;
 
   endDateInput.min = today;
   endDateInput.max = maximumDate;
-
 
   // End date cannot be earlier than start date
   startDateInput.addEventListener("change", () => {
@@ -99,7 +95,6 @@
     }
 
   });
-
 
   // Check manually entered dates
   function validateDateInput(input) {
@@ -198,7 +193,7 @@
       );
 
 
-      location.href = "index.html?newTrip=1";
+      location.href = "../index.html?newTrip=1";
 
     });
 
@@ -214,7 +209,7 @@
       {
         name: "Kuala Lumpur",
         type: "City & Culture",
-        image: "assets/klcc.png",
+        image: "../assets/klcc.png",
 
         description:
           "Discover Malaysia's vibrant capital, where modern landmarks, cultural neighbourhoods and local food come together.",
@@ -232,7 +227,7 @@
       {
         name: "Penang",
         type: "Food & Heritage",
-        image: "assets/penang.png",
+        image: "../assets/penang.png",
 
         description:
           "Explore colourful heritage streets, famous local food and the unique cultural character of Penang.",
@@ -250,7 +245,7 @@
       {
         name: "Langkawi",
         type: "Island Escape",
-        image: "assets/Langkawi.png",
+        image: "../assets/Langkawi.png",
 
         description:
           "Enjoy tropical beaches, scenic viewpoints and beautiful island landscapes in one of Malaysia's most popular island destinations.",
@@ -270,7 +265,7 @@
       {
         name: "Malacca",
         type: "History & Heritage",
-        image: "assets/Malacca.png",
+        image: "../assets/Malacca.png",
 
         description:
           "Discover historic streets, colourful architecture and the multicultural heritage of one of Malaysia's most historic cities.",
@@ -288,7 +283,7 @@
       {
         name: "Kota Kinabalu",
         type: "Nature & Adventure",
-        image: "assets/KotaKinabalu.png",
+        image: "../assets/KotaKinabalu.png",
 
         description:
           "Experience Sabah's coastal scenery, local culture and outdoor adventures surrounded by beautiful natural landscapes.",
@@ -306,7 +301,7 @@
       {
         name: "Kuching",
         type: "Culture & Nature",
-        image: "assets/Kuching.png",
+        image: "../assets/Kuching.png",
 
         description:
           "Explore Sarawak's riverside capital and discover local culture, food, heritage and nearby natural attractions.",
